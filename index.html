@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoloTaxSnap — Receipt Scanner for US 1099 & Japan Invoice Tax</title>
+  <meta name="description" content="On-device receipt scanner for self-employed workers in the US and Japan. Validate Japan T-numbers, split 8%/10% taxes, classify IRS Schedule C expenses, and export clean CSVs.">
+  <style>
+    :root {
+      --bg: #0b0e14; --surface: #131823; --border: #232c3d;
+      --text: #f3f6fc; --muted: #98a4b8; --accent: #3b82f6; --accent-soft: rgba(59, 130, 246, 0.15);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc; --surface: #ffffff; --border: #e2e8f0;
+        --text: #0f172a; --muted: #475569; --accent: #2563eb; --accent-soft: rgba(37, 99, 235, 0.1);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 24px; border-bottom: 1px solid var(--border); gap: 16px; flex-wrap: wrap; }
+    .brand { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: 18px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    nav a:hover { color: var(--text); }
+    .hero { padding: 56px 0 40px; }
+    .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .lead { font-size: 1.1rem; color: var(--muted); max-width: 660px; margin-bottom: 28px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 12px; font-weight: 600; text-decoration: none; font-size: 0.96rem; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .card h2 { font-size: 1.05rem; margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+    .notice {
+      margin-top: 36px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px; font-size: 0.92rem; color: var(--muted);
+    }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.88rem; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">SoloTax<span>Snap</span></div>
+      <nav>
+        <a href="./index.html">Overview</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./support.html">Support</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="badge">US 1099 &amp; Japan Qualified Invoice · 100% On-Device · iOS 17+</span>
+        <h1>Snap receipts today. Breeze through tax season.</h1>
+        <p class="lead">
+          SoloTaxSnap extracts receipt totals offline, validates Japan Qualified Invoice T-numbers and 8%/10% tax splits, classifies US Schedule C deductions, and exports accountant-ready CSV files.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./support.html">Get Support</a>
+          <a class="btn btn-secondary" href="./privacy.html">Privacy Policy</a>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2>Japan Qualified Invoice Mode</h2>
+          <p>Extracts T+13-digit registration numbers with Mod-9 check-digit validation and splits 8% reduced and 10% standard tax items automatically.</p>
+        </div>
+        <div class="card">
+          <h2>US 1099 Schedule C Mode</h2>
+          <p>Maps business expenses to standard IRS Schedule C categories—Meals, Travel, Software, Office, Supplies, and more—with fast manual review.</p>
+        </div>
+        <div class="card">
+          <h2>Accountant-Ready CSV Export</h2>
+          <p>Exports clean UTF-8 BOM CSV spreadsheets that open without garbled characters in Excel, Google Sheets, and bookkeeping software.</p>
+        </div>
+        <div class="card">
+          <h2>Private &amp; Offline</h2>
+          <p>No account required and no cloud uploads. Your receipt photos and expense records stay strictly on your iPhone or iPad.</p>
+        </div>
+      </section>
+
+      <div class="notice">
+        <strong>Not Official Tax Advice:</strong> SoloTaxSnap is a receipt organization and export helper only. It is not affiliated with the IRS or Japan's NTA, does not provide tax or legal advice, and does not file tax returns directly.
+      </div>
+    </main>
+
+    <footer>
+      <span>© 2026 SoloTaxSnap · Support: <a href="mailto:support@keepsub.com">support@keepsub.com</a></span>
+      <span><a href="./privacy.html">Privacy</a> · <a href="./support.html">Support</a></span>
+    </footer>
+  </div>
+</body>
+</html>
